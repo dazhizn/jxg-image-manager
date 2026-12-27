@@ -54,7 +54,7 @@ CNB mirror: https://cnb.cool/dazhizn.ocg/jxg-image-manager
 
 ### Sidebar Manager
 
-![Sidebar Manager](assets/screenshots/sidebar-manager.png)
+![Sidebar Manager](assets/screenshots/sidebar-manager-v309.png)
 
 ### Image Parameters
 

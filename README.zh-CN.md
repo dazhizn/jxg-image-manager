@@ -56,7 +56,7 @@ CNB 镜像：https://cnb.cool/dazhizn.ocg/jxg-image-manager
 
 ### 侧边栏管理
 
-![侧边栏管理](assets/screenshots/sidebar-manager.png)
+![侧边栏管理](assets/screenshots/sidebar-manager-v309.png)
 
 ### 图片参数设置
 
