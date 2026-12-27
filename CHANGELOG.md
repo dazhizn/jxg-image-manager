@@ -11,6 +11,15 @@
 **JXG Image Manager** · JXG Image 管理  
 开发者：JxgAI · 觉醒谷创始人：大智
 
+## [3.0.7] - 2026-12-27
+
+修复 Obsidian 重启时弹出多层「选择图片分类」弹窗的问题。
+
+### 修复
+
+- **启动事件过滤**：Obsidian 启动时会为仓库内已有文件补发 `vault.on('create')` 事件；插件原先把已有图片误判为新增图片并调用分类选择流程。现改为布局就绪（`workspace.onLayoutReady`）后才处理新增图片事件；运行期间新建、粘贴或拖入图片仍按原逻辑弹出分类选择或自动归档。
+- **版本**：`manifest.json`、`package.json`、`package-lock.json`、`versions.json`、一键安装器与中英文 README 统一为 `3.0.7`。
+
 ## [3.0.6] - 2026-12-23
 
 侧边栏头部间距与同工作区其他插件面板对齐。

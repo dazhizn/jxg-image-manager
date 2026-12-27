@@ -54,6 +54,8 @@ export default class JxgImagePlugin extends Plugin {
 	private editorSnapshots = new WeakMap<Editor, string>();
 	private pointerGesture: { x: number; y: number } | null = null;
 	private lastDragLikeAt = 0;
+	/** 布局就绪前的 vault create 事件属于启动时的初始扫描，不代表用户新增图片。 */
+	private vaultScanFinished = false;
 
 	async onload(): Promise<void> {
 		await this.loadSettings();
@@ -72,7 +74,10 @@ export default class JxgImagePlugin extends Plugin {
 		this.registerFileMenu();
 		this.registerEditorTracking();
 		this.registerImageHtmlPostProcessor();
-		this.app.workspace.onLayoutReady(() => this.captureActiveEditorContext());
+		this.app.workspace.onLayoutReady(() => {
+			this.vaultScanFinished = true;
+			this.captureActiveEditorContext();
+		});
 	}
 
 	onunload(): void {
@@ -913,6 +918,10 @@ export default class JxgImagePlugin extends Plugin {
 
 	private registerVaultEvents(): void {
 		this.registerEvent(this.app.vault.on('create', (file) => {
+			// Obsidian 启动时会为仓库内已有文件逐个触发 create；忽略这些回放，避免弹出分类选择框。
+			if (!this.vaultScanFinished) {
+				return;
+			}
 			if (file instanceof TFile && isImagePath(file.path, this.settings.imageExtensions) && !this.movingPaths.has(file.path)) {
 				void this.processImage(file, false, this.shouldReplacePastedLink());
 			}

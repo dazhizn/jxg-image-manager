@@ -6,7 +6,7 @@
 # (curl, shasum, perl with JSON::PP). No Homebrew packages required.
 set -u
 
-VERSION="3.0.6"
+VERSION="3.0.7"
 PLUGIN_ID="jxg-image-manager"
 PLUGIN_NAME="JXG Image Manager"
 BASE_URL="https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/${VERSION}"
@@ -138,8 +138,8 @@ download_verify() {
     [ "$actual" = "$expected" ] || fail "校验失败：$name 的 SHA256 不匹配（下载可能被中断或文件被篡改）。"
 }
 
-download_verify manifest.json "d2e40658ef1b0fd5a403aac17c35279e2be5aebc1e72386ca3de2f2e4d025439"
-download_verify main.js       "831df5cb8831dac592f79cd0b0ab8daa013a24cc38caf9c29b2a12d1c46f322b"
+download_verify manifest.json "ede5fbb93936fe43b00438c2ca3bd88d0650de903dabdf9e0f3c63fa79094a48"
+download_verify main.js       "62527e560b248e6c08877390248333658558f072dfa84c04f6460e9bec883d58"
 download_verify styles.css    "8456d06e68a2dbc8446af72445d16e7d9326dab6890d53891bfa41d82aa45116"
 
 m_id="$(perl -MJSON::PP -0777 -e 'my $d = eval { decode_json(<>) }; exit 1 if $@ || ref($d) ne "HASH"; print($d->{id} // "")' "$tmp_dir/manifest.json")" || fail "无法解析 manifest.json。"

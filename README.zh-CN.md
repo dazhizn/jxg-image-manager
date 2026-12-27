@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.0.6-8a817c?style=flat-square&labelColor=3f3b38" alt="版本 3.0.6">
+  <img src="https://img.shields.io/badge/version-3.0.7-8a817c?style=flat-square&labelColor=3f3b38" alt="版本 3.0.7">
   <img src="https://img.shields.io/badge/license-Apache--2.0-8a817c?style=flat-square&labelColor=3f3b38" alt="Apache 2.0 协议">
   <img src="https://img.shields.io/badge/Obsidian-%E2%89%A51.7.2-8a817c?style=flat-square&labelColor=3f3b38" alt="Obsidian 1.7.2 及以上">
 </p>
@@ -17,7 +17,7 @@ JXG Image 管理
 开发者：JxgAI  
 品牌：JXG · 觉醒谷  
 
-正式版本：**3.0.6** · Git Tag：`3.0.6`  
+正式版本：**3.0.7** · Git Tag：`3.0.7`  
 仓库：https://github.com/dazhizn/jxg-image-manager  
 CNB 镜像：https://cnb.cool/dazhizn.ocg/jxg-image-manager
 
@@ -72,8 +72,8 @@ CNB 镜像：https://cnb.cool/dazhizn.ocg/jxg-image-manager
 
 无需访问 GitHub。安装器从 CNB 镜像下载并校验文件，自动定位 Vault、安装并启用插件：
 
-- **Windows**：下载 [install-windows.bat](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.6/install-windows.bat)，退出 Obsidian 后双击运行（如出现「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」）。
-- **macOS**：下载 [jxg-installer-macos-3.0.6.zip](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.6/jxg-installer-macos-3.0.6.zip)，解压后双击 `install-macos.command`（如提示未验证，右键 → 打开）。
+- **Windows**：下载 [install-windows.bat](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.7/install-windows.bat)，退出 Obsidian 后双击运行（如出现「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」）。
+- **macOS**：下载 [jxg-installer-macos-3.0.7.zip](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.7/jxg-installer-macos-3.0.7.zip)，解压后双击 `install-macos.command`（如提示未验证，右键 → 打开）。
 
 运行后按提示操作。启动 Obsidian；若插件未自动启用，请到「设置 → 第三方插件」关闭受限模式并启用 **JXG Image Manager**。
 
@@ -81,7 +81,7 @@ CNB 镜像：https://cnb.cool/dazhizn.ocg/jxg-image-manager
 
 ### 方式三：手动安装
 
-1. 从 [CNB 镜像安装包](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.6/jxg-image-manager-3.0.6.zip) 或 [3.0.6 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.6) 下载。
+1. 从 [CNB 镜像安装包](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.7/jxg-image-manager-3.0.7.zip) 或 [3.0.7 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.7) 下载。
 2. 解压后把 `jxg-image-manager` 文件夹复制到 `<Vault>/.obsidian/plugins/`。
 3. 重启 Obsidian，在「设置 → 第三方插件」中启用 **JXG Image Manager**。
 
@@ -170,7 +170,7 @@ CNB 镜像：https://cnb.cool/dazhizn.ocg/jxg-image-manager
 
 ## 版本与更新日志
 
-正式版本：**3.0.6**（Git Tag `3.0.6`）。  
+正式版本：**3.0.7**（Git Tag `3.0.7`）。  
 完整变更见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 开发
