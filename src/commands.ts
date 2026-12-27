@@ -15,6 +15,7 @@ export interface CommandHost extends Plugin {
 	editJxgImage(file: TFile): Promise<void>;
 	moveImageToCategory(file: TFile): Promise<void>;
 	activateView(): Promise<void>;
+	importImagesToCategory(categoryName: string): Promise<void>;
 	rememberInsertOptionsForSource(src: string, options: ImageInsertOptions): Promise<void>;
 }
 
@@ -24,6 +25,16 @@ export function registerCommands(plugin: CommandHost): void {
 		name: `打开 ${JXG_PLUGIN_TITLE}`,
 		callback: () => {
 			void plugin.activateView();
+		},
+	});
+
+	plugin.addCommand({
+		id: 'import-images-to-category',
+		name: '导入本地图片到分类',
+		callback: () => {
+			new CategorySuggestModal(plugin.app, plugin.settings.categories, (category) => {
+				void plugin.importImagesToCategory(category.name);
+			}, '选择导入目标分类').open();
 		},
 	});
 

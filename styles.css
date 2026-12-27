@@ -138,15 +138,37 @@
 	padding-inline: 10px;
 }
 
-/* 当前上下文层：返回分类 + 分类标题 / 全选当前结果 + 记录计数（不再绘制底部分割线，仅保留下方间距） */
+/* 当前上下文层：分组卡片式导航与选择条，与工具栏右边缘严格对齐 */
 .jxg-image-context-bar {
-	padding-bottom: 0;
-	margin-bottom: 10px;
-	border-bottom: 0;
+	padding: 10px 12px;
+	margin-bottom: 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--jxg-radius-md, 8px);
+	background: var(--background-secondary);
 }
 
 .jxg-image-context-bar .jxg-image-folder-nav {
-	margin-bottom: 8px;
+	margin-bottom: 0;
+}
+
+.jxg-image-folder-title-group {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.jxg-image-folder-count-badge {
+	flex: 0 0 auto;
+	padding: 1px 8px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--jxg-radius-pill, 999px);
+	background: var(--background-primary);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	line-height: 1.5;
+	white-space: nowrap;
 }
 
 .jxg-image-context-selection {
@@ -574,18 +596,31 @@ button.jxg-image-folder-card:not(.clickable-icon):active {
 }
 
 .jxg-image-folder-nav .jxg-image-back-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 	flex: 0 0 auto;
-	height: 30px;
-	padding-inline: 8px;
+	width: var(--input-height, 30px);
+	height: var(--input-height, 30px);
+	padding: 0;
 }
 
 .jxg-image-folder-title {
+	flex: 1 1 auto;
+	min-width: 0;
 	overflow: hidden;
 	color: var(--text-normal);
 	font-size: var(--font-ui-medium);
 	font-weight: 600;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+}
+
+.jxg-image-folder-nav .jxg-image-import-button {
+	flex: 0 0 auto;
+	height: var(--input-height, 30px);
+	min-height: var(--input-height, 30px);
+	padding-inline: 10px;
 }
 
 .jxg-image-empty {
@@ -951,6 +986,80 @@ body img.is-jxg-drag-source {
 .jxg-image-manager-view .jxg-image-folder-nav .jxg-image-back-button:active,
 .jxg-image-manager-view .jxg-image-actions > button:not(.jxg-image-insert-button):active {
 	box-shadow: 0 1px 3px color-mix(in srgb, var(--text-normal) 16%, transparent);
+	transform: translateY(0);
+}
+
+/* 上下文分组条：选择行用细线分隔，全选弱化为轻量复选文本 */
+.jxg-image-manager-view .jxg-image-context-selection {
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.jxg-image-manager-view .jxg-image-context-selection .jxg-image-selection-toggle {
+	flex: 0 1 auto;
+	max-width: none;
+	min-height: 22px;
+	padding: 2px 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+.jxg-image-manager-view .jxg-image-context-selection .jxg-image-selection-toggle:hover:not(.is-disabled),
+.jxg-image-manager-view .jxg-image-context-selection .jxg-image-selection-toggle.is-checked,
+.jxg-image-manager-view .jxg-image-context-selection .jxg-image-selection-toggle.is-partial {
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	transform: none;
+}
+
+/* 导入图片：当前页唯一主操作按钮，右对齐工具栏并带上传图标 */
+.jxg-image-manager-view .jxg-image-folder-nav .jxg-image-import-button {
+	--jxg-import-accent: var(--jxg-accent, var(--interactive-accent, var(--text-accent)));
+	--jxg-import-accent-hover: var(--jxg-accent-hover, var(--interactive-accent-hover, var(--interactive-accent, var(--text-accent))));
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	background-color: var(--jxg-import-accent);
+	border: 1px solid var(--jxg-import-accent);
+	border-radius: var(--jxg-radius-md, 8px);
+	box-shadow: none;
+	color: var(--text-on-accent);
+	font-family: inherit;
+	font-size: var(--font-ui-small);
+	font-weight: 500;
+	line-height: normal;
+	--text-color: var(--text-on-accent);
+	transition: background-color 120ms ease, border-color 120ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.jxg-image-manager-view .jxg-image-folder-nav .jxg-image-import-button .svg-icon {
+	width: 14px;
+	height: 14px;
+}
+
+@media (hover: hover) {
+	.jxg-image-manager-view .jxg-image-folder-nav .jxg-image-import-button:not(:disabled):hover {
+		background-color: var(--jxg-import-accent-hover);
+		border-color: var(--jxg-import-accent-hover);
+		color: var(--text-on-accent);
+		--text-color: var(--text-on-accent);
+		box-shadow: 0 2px 8px color-mix(in srgb, var(--jxg-import-accent) 28%, transparent);
+		transform: translateY(-1px);
+	}
+}
+
+.jxg-image-manager-view .jxg-image-folder-nav .jxg-image-import-button:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.jxg-image-manager-view .jxg-image-folder-nav .jxg-image-import-button:active {
+	box-shadow: 0 1px 3px color-mix(in srgb, var(--jxg-import-accent) 32%, transparent);
 	transform: translateY(0);
 }
 

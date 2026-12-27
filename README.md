@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.0.8-8a817c?style=flat-square&labelColor=3f3b38" alt="Version 3.0.8">
+  <img src="https://img.shields.io/badge/version-3.0.9-8a817c?style=flat-square&labelColor=3f3b38" alt="Version 3.0.9">
   <img src="https://img.shields.io/badge/license-Apache--2.0-8a817c?style=flat-square&labelColor=3f3b38" alt="License Apache 2.0">
   <img src="https://img.shields.io/badge/Obsidian-%E2%89%A51.7.2-8a817c?style=flat-square&labelColor=3f3b38" alt="Obsidian 1.7.2 or later">
 </p>
@@ -15,7 +15,7 @@ English · [Chinese (Simplified)](./README.zh-CN.md)
 **JXG Image Manager**  
 Developer: JxgAI  
 
-Release: **3.0.8** · Git Tag: `3.0.8`  
+Release: **3.0.9** · Git Tag: `3.0.9`  
 Repository: https://github.com/dazhizn/jxg-image-manager  
 CNB mirror: https://cnb.cool/dazhizn.ocg/jxg-image-manager
 
@@ -70,8 +70,8 @@ Open **Settings → Community plugins → Browse**, search for **JXG Image Manag
 
 The installers download and verify release assets from the CNB mirror, locate your vault automatically, and enable the plugin:
 
-- **Windows**: download [install-windows.bat](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.8/install-windows.bat), quit Obsidian, and double-click it (if Windows SmartScreen appears, choose **More info → Run anyway**).
-- **macOS**: download [jxg-installer-macos-3.0.8.zip](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.8/jxg-installer-macos-3.0.8.zip), unzip it, and double-click `install-macos.command` (right-click → Open if macOS warns about the developer).
+- **Windows**: download [install-windows.bat](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.9/install-windows.bat), quit Obsidian, and double-click it (if Windows SmartScreen appears, choose **More info → Run anyway**).
+- **macOS**: download [jxg-installer-macos-3.0.9.zip](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.9/jxg-installer-macos-3.0.9.zip), unzip it, and double-click `install-macos.command` (right-click → Open if macOS warns about the developer).
 
 Start Obsidian afterwards; if the plugin is not enabled yet, go to **Settings → Community plugins**, turn off Restricted mode, and enable **JXG Image Manager**.
 
@@ -79,7 +79,7 @@ Start Obsidian afterwards; if the plugin is not enabled yet, go to **Settings �
 
 ### Manual installation
 
-1. Download the package from the [CNB mirror](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.8/jxg-image-manager-3.0.8.zip) or the individual files from the [3.0.8 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.8).
+1. Download the package from the [CNB mirror](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.9/jxg-image-manager-3.0.9.zip) or the individual files from the [3.0.9 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.9).
 2. Copy the `jxg-image-manager` folder into `<Vault>/.obsidian/plugins/`.
 3. Reload Obsidian and enable **JXG Image Manager** in **Settings → Community plugins**.
 
@@ -90,7 +90,8 @@ The plugin ID is `jxg-image-manager`.
 1. Click the ribbon icon or run **Open image manager** from the command palette.
 2. Under **Settings → Metadata**, review the default category or add new ones.
 3. Drop or paste an image into the vault, choose a category, and fill in metadata.
-4. Open the category folder in the sidebar and click **Add** on an image card to insert it with custom formatting.
+4. Or open a category and click **Import Images** to pick local files, set batch description, keywords, and a name prefix. Files are written into the current category folder and indexed automatically.
+5. Open the category folder in the sidebar and click **Add** on an image card to insert it with custom formatting.
 
 ## Settings
 
@@ -108,6 +109,7 @@ The plugin ID is `jxg-image-manager`.
 | Command | Description |
 |---------|-------------|
 | **Open image manager** | Open the sidebar manager view |
+| **Import local images to category** | Choose a category and import local files with batch description, keywords, and name prefix |
 | **Add image metadata** | Manually pick an image and enter metadata |
 | **Add metadata for images in current note** | Process image links from the active note / selection |
 | **Edit current image metadata** | Edit metadata when the active file is an image |
@@ -119,7 +121,7 @@ The plugin ID is `jxg-image-manager`.
 
 ## Sidebar Manager
 
-- **Two-level category folders** — Outer folder cards, inner image list with **← Back to categories**; search spans all categories.
+- **Two-level category folders** — Outer folder cards, inner image list with **← Back to categories** and **Import Images** for local files; search spans all categories.
 - **Sticky top bar** — Brand header, search, keyword dropdown, refresh / new category / batch actions.
 - **Filtering** — Filename or description search; keyword dropdown applies immediately.
 - **Card view** — Thumbnail, filename, category, path, description, and auto-colored keyword tags.
@@ -165,7 +167,7 @@ A `.bak` backup is written before each JSON update.
 
 ## Version & Changelog
 
-Release: **3.0.8** (Git Tag `3.0.8`).  
+Release: **3.0.9** (Git Tag `3.0.9`).  
 See [CHANGELOG.md](CHANGELOG.md) for full details.
 
 ## Development

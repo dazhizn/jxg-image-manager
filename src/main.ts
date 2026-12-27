@@ -5,11 +5,12 @@ import { registerCommands } from './commands';
 import { ClassificationDB } from './db';
 import { ImageFileManager } from './file-manager';
 import { ImageBlockDragHandler } from './image-block-drag';
+import { ImageImportModal, ImageImportResult, pickLocalImages } from './import-images';
 import { DEFAULT_IMAGE_INSERT_OPTIONS, ImageInsertOptions, buildImageStyles, buildWrapperStyles, getPersistentImageSource, parseImageHtml } from './insert-format';
 import { BatchIndexModal, CategoryEditModal, CategorySuggestModal, ImageInsertModal, MetadataModal, confirmAction } from './modals';
 import { DEFAULT_CATEGORY, DEFAULT_SETTINGS, JxgImageSettingTab, metadataPathForCategory, normalizeSettings } from './settings';
 import { DEFAULT_CATEGORY_NAME, ImageCategory, JxgImageSettings, MetadataEntry, MetadataFormResult, VIEW_TYPE_JXG_IMAGE } from './types';
-import { basename, categoryForPath, ensureFolder, findEntryByPath, isImagePath, normalizeVaultPath, pathInFolder, stripTrailingSlash } from './utils';
+import { basename, basenameWithoutExtension, categoryForPath, ensureFolder, findEntryByPath, getAvailablePath, isImagePath, normalizeVaultPath, pathInFolder, stripTrailingSlash } from './utils';
 import { JxgImageView } from './view';
 
 function escapeRegExp(value: string): string {
@@ -1025,6 +1026,86 @@ export default class JxgImagePlugin extends Plugin {
 			});
 		}
 		new Notice(`已为 ${result.files.length} 张图片建立索引。`);
+	}
+
+	/** 从本地选择图片并直接写入指定分类文件夹，自动建立元数据索引。 */
+	async importImagesToCategory(categoryName: string): Promise<void> {
+		const category = this.settings.categories.find((item) => item.name === categoryName);
+		if (!category) {
+			return;
+		}
+		const picked = await pickLocalImages();
+		if (picked.length === 0) {
+			return;
+		}
+		new ImageImportModal(this.app, picked, category, this.settings.imageExtensions, (result) => {
+			void this.writeImportedImages(category, result);
+		}).open();
+	}
+
+	private async writeImportedImages(category: ImageCategory, result: ImageImportResult): Promise<void> {
+		await ensureFolder(this.app.vault, category.folderPath);
+		const allowed = new Set(this.settings.imageExtensions.map((ext) => ext.toLowerCase().replace(/^\./, '')));
+		let imported = 0;
+		let failed = 0;
+		for (const [index, file] of result.files.entries()) {
+			const dotIndex = file.name.lastIndexOf('.');
+			const ext = dotIndex > 0 ? file.name.slice(dotIndex + 1).toLowerCase() : '';
+			if (!allowed.has(ext)) {
+				continue;
+			}
+			const rawBase = result.namePrefix
+				? `${result.namePrefix} ${index + 1}`
+				: (dotIndex > 0 ? file.name.slice(0, dotIndex) : file.name);
+			const safeBase = rawBase.replace(/[\\/:*?"<>|]/g, '-').trim() || `image_${index + 1}`;
+			let targetPath = normalizeVaultPath(`${category.folderPath}/${safeBase}.${ext}`);
+			if (await this.app.vault.adapter.exists(targetPath)) {
+				if (this.settings.conflictStrategy === 'ask') {
+					const overwrite = await confirmAction(
+						this.app,
+						'文件已存在',
+						`目标文件已存在：${targetPath}\n是否覆盖？选择“取消”将自动添加数字后缀。`,
+						'覆盖',
+					);
+					if (!overwrite) {
+						targetPath = await getAvailablePath(this.app.vault, targetPath);
+					}
+				} else if (this.settings.conflictStrategy !== 'overwrite') {
+					targetPath = await getAvailablePath(this.app.vault, targetPath);
+				}
+			}
+
+			try {
+				// 写入会触发 vault create；抑制分类选择弹窗，并立即落库元数据作为双保险。
+				this.movingPaths.add(targetPath);
+				const data = await file.arrayBuffer();
+				const existing = this.app.vault.getAbstractFileByPath(targetPath);
+				if (existing instanceof TFile) {
+					await this.app.vault.modifyBinary(existing, data);
+				} else {
+					await this.app.vault.createBinary(targetPath, data);
+				}
+				await this.db.upsert(category, targetPath, this.createEntry({
+					fileName: basenameWithoutExtension(targetPath),
+					description: result.description,
+					keywords: result.keywords,
+					customFields: {},
+				}));
+				imported += 1;
+			} catch (error) {
+				console.error(error);
+				failed += 1;
+			} finally {
+				window.setTimeout(() => this.movingPaths.delete(targetPath), 1500);
+			}
+		}
+		await this.updateDatabaseIndex();
+		await this.refreshViews();
+		if (failed > 0) {
+			new Notice(`已导入 ${imported} 张图片，${failed} 张失败。`);
+		} else if (imported > 0) {
+			new Notice(`已导入 ${imported} 张图片到分类「${category.name}」。`);
+		}
 	}
 
 	private async openMetadataModal(file: TFile, category: ImageCategory, existing?: MetadataEntry, replacePastedLink = false): Promise<void> {

@@ -15,6 +15,7 @@ export interface ViewHost {
 	insertImageLink(path: string): Promise<void>;
 	createCategory(): Promise<void>;
 	syncVaultCategories(): Promise<void>;
+	importImagesToCategory(categoryName: string): Promise<void>;
 	openSettings(): void;
 }
 
@@ -154,12 +155,16 @@ export class JxgImageView extends ItemView {
 		}
 
 		const filtered = this.filterEntries(entries);
+		const categoryName = this.currentCategory;
+		const categoryTotal = entries.filter((item) => item.category.name === categoryName).length;
 		this.renderControls(header, entries);
-		this.renderContextBar(body, filtered, this.currentCategory, () => {
+		this.renderContextBar(body, filtered, categoryName, () => {
 			this.currentCategory = null;
 			this.selectedPaths.clear();
 			void this.render();
-		});
+		}, () => {
+			void this.host.importImagesToCategory(categoryName);
+		}, categoryTotal);
 		this.renderEntryList(body, filtered, '该分类下暂无匹配图片。');
 	}
 
@@ -191,18 +196,35 @@ export class JxgImageView extends ItemView {
 		}
 	}
 
-	/** 当前上下文层：返回分类 + 分类标题 / 全选当前结果 + 记录计数，紧邻结果列表。 */
+	/** 当前上下文层：返回 + 标题与计数 + 主操作，下方轻量全选与结果计数。 */
 	private renderContextBar(
 		contentEl: HTMLElement,
 		filtered: CategorizedEntry[],
 		title: string,
 		onBack: () => void,
+		onImport?: () => void,
+		totalCount?: number,
 	): void {
 		const bar = contentEl.createDiv({ cls: 'jxg-image-context-bar' });
 		const nav = bar.createDiv({ cls: 'jxg-image-folder-nav' });
-		const backButton = nav.createEl('button', { cls: 'jxg-image-back-button', text: '← 返回分类' });
+		const backButton = nav.createEl('button', {
+			cls: 'jxg-image-back-button',
+			attr: { 'aria-label': '返回分类', title: '返回分类', type: 'button' },
+		});
+		setIcon(backButton, 'arrow-left');
 		backButton.onclick = onBack;
-		nav.createSpan({ cls: 'jxg-image-folder-title', text: title });
+		const titleGroup = nav.createDiv({ cls: 'jxg-image-folder-title-group' });
+		titleGroup.createSpan({ cls: 'jxg-image-folder-title', text: title });
+		titleGroup.createSpan({ cls: 'jxg-image-folder-count-badge', text: `${totalCount ?? filtered.length} 张` });
+		if (onImport) {
+			const importButton = nav.createEl('button', {
+				cls: 'jxg-image-import-button',
+				attr: { type: 'button' },
+			});
+			setIcon(importButton, 'upload');
+			importButton.createSpan({ text: '导入图片' });
+			importButton.onclick = onImport;
+		}
 
 		const selectionRow = bar.createDiv({ cls: 'jxg-image-context-selection' });
 		this.renderSelectionToggle(selectionRow, filtered);

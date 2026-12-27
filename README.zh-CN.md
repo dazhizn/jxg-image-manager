@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.0.8-8a817c?style=flat-square&labelColor=3f3b38" alt="版本 3.0.8">
+  <img src="https://img.shields.io/badge/version-3.0.9-8a817c?style=flat-square&labelColor=3f3b38" alt="版本 3.0.9">
   <img src="https://img.shields.io/badge/license-Apache--2.0-8a817c?style=flat-square&labelColor=3f3b38" alt="Apache 2.0 协议">
   <img src="https://img.shields.io/badge/Obsidian-%E2%89%A51.7.2-8a817c?style=flat-square&labelColor=3f3b38" alt="Obsidian 1.7.2 及以上">
 </p>
@@ -17,7 +17,7 @@ JXG Image 管理
 开发者：JxgAI  
 品牌：JXG · 觉醒谷  
 
-正式版本：**3.0.8** · Git Tag：`3.0.8`  
+正式版本：**3.0.9** · Git Tag：`3.0.9`  
 仓库：https://github.com/dazhizn/jxg-image-manager  
 CNB 镜像：https://cnb.cool/dazhizn.ocg/jxg-image-manager
 
@@ -72,8 +72,8 @@ CNB 镜像：https://cnb.cool/dazhizn.ocg/jxg-image-manager
 
 无需访问 GitHub。安装器从 CNB 镜像下载并校验文件，自动定位 Vault、安装并启用插件：
 
-- **Windows**：下载 [install-windows.bat](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.8/install-windows.bat)，退出 Obsidian 后双击运行（如出现「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」）。
-- **macOS**：下载 [jxg-installer-macos-3.0.8.zip](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.8/jxg-installer-macos-3.0.8.zip)，解压后双击 `install-macos.command`（如提示未验证，右键 → 打开）。
+- **Windows**：下载 [install-windows.bat](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.9/install-windows.bat)，退出 Obsidian 后双击运行（如出现「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」）。
+- **macOS**：下载 [jxg-installer-macos-3.0.9.zip](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.9/jxg-installer-macos-3.0.9.zip)，解压后双击 `install-macos.command`（如提示未验证，右键 → 打开）。
 
 运行后按提示操作。启动 Obsidian；若插件未自动启用，请到「设置 → 第三方插件」关闭受限模式并启用 **JXG Image Manager**。
 
@@ -81,7 +81,7 @@ CNB 镜像：https://cnb.cool/dazhizn.ocg/jxg-image-manager
 
 ### 方式三：手动安装
 
-1. 从 [CNB 镜像安装包](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.8/jxg-image-manager-3.0.8.zip) 或 [3.0.8 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.8) 下载。
+1. 从 [CNB 镜像安装包](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.9/jxg-image-manager-3.0.9.zip) 或 [3.0.9 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.9) 下载。
 2. 解压后把 `jxg-image-manager` 文件夹复制到 `<Vault>/.obsidian/plugins/`。
 3. 重启 Obsidian，在「设置 → 第三方插件」中启用 **JXG Image Manager**。
 
@@ -92,8 +92,9 @@ CNB 镜像：https://cnb.cool/dazhizn.ocg/jxg-image-manager
 1. 启用后点击左侧 Ribbon 图标，或运行命令「打开 JXG Image Manager」。
 2. 在「设置 → 元数据」中查看默认分类或新增分类（图片文件夹与元数据路径会自动对应）。
 3. 将图片拖入 Vault，按提示选择分类并填写文件名、描述、关键词。
-4. 保存后图片自动移入分类文件夹；在侧边栏点击分类文件夹即可查看图片卡片。
-5. 点击卡片上的「添加」，设置参数后插入到当前笔记光标处。
+4. 或进入分类后点击「导入图片」，直接从本地选择图片，填写批量描述、关键词和名称前缀；图片会写入当前分类文件夹并自动建立索引，无需再选择分类。
+5. 保存后图片自动移入分类文件夹；在侧边栏点击分类文件夹即可查看图片卡片。
+6. 点击卡片上的「添加」，设置参数后插入到当前笔记光标处。
 
 ## 设置项
 
@@ -111,6 +112,7 @@ CNB 镜像：https://cnb.cool/dazhizn.ocg/jxg-image-manager
 | 命令 | 说明 |
 |------|------|
 | **打开 JXG Image Manager** | 打开侧边栏管理视图 |
+| **导入本地图片到分类** | 选择目标分类后从本地导入图片，可填写批量描述、关键词和名称前缀 |
 | **添加图片元数据** | 手动选择图片并录入元数据 |
 | **为当前笔记中的图片添加元数据** | 提取当前笔记或选区中的图片链接并处理 |
 | **编辑当前图片的元数据** | 活动文件为图片时编辑其元数据 |
@@ -122,7 +124,7 @@ CNB 镜像：https://cnb.cool/dazhizn.ocg/jxg-image-manager
 
 ## 侧边栏管理
 
-- **两级分类文件夹** — 外层显示分类文件夹卡片，点击进入分类图片列表，使用「← 返回分类」回到外层；外层搜索跨分类展示结果。
+- **两级分类文件夹** — 外层显示分类文件夹卡片，点击进入分类图片列表，使用「← 返回分类」回到外层；分类内可通过「导入图片」从本地添加图片；外层搜索跨分类展示结果。
 - **固定顶栏** — 品牌标题、搜索框、关键词下拉、刷新/新建分类/批量操作固定在顶部。
 - **筛选与搜索** — 按文件名或描述搜索；关键词下拉选中即应用。
 - **卡片视图** — 缩略图、文件名、分类、路径、描述与自动多色关键词标签。
@@ -170,7 +172,7 @@ CNB 镜像：https://cnb.cool/dazhizn.ocg/jxg-image-manager
 
 ## 版本与更新日志
 
-正式版本：**3.0.8**（Git Tag `3.0.8`）。  
+正式版本：**3.0.9**（Git Tag `3.0.9`）。  
 完整变更见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 开发
