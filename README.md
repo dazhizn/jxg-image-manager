@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.0.7-8a817c?style=flat-square&labelColor=3f3b38" alt="Version 3.0.7">
+  <img src="https://img.shields.io/badge/version-3.0.8-8a817c?style=flat-square&labelColor=3f3b38" alt="Version 3.0.8">
   <img src="https://img.shields.io/badge/license-Apache--2.0-8a817c?style=flat-square&labelColor=3f3b38" alt="License Apache 2.0">
   <img src="https://img.shields.io/badge/Obsidian-%E2%89%A51.7.2-8a817c?style=flat-square&labelColor=3f3b38" alt="Obsidian 1.7.2 or later">
 </p>
@@ -15,7 +15,7 @@ English · [Chinese (Simplified)](./README.zh-CN.md)
 **JXG Image Manager**  
 Developer: JxgAI  
 
-Release: **3.0.7** · Git Tag: `3.0.7`  
+Release: **3.0.8** · Git Tag: `3.0.8`  
 Repository: https://github.com/dazhizn/jxg-image-manager  
 CNB mirror: https://cnb.cool/dazhizn.ocg/jxg-image-manager
 
@@ -70,8 +70,8 @@ Open **Settings → Community plugins → Browse**, search for **JXG Image Manag
 
 The installers download and verify release assets from the CNB mirror, locate your vault automatically, and enable the plugin:
 
-- **Windows**: download [install-windows.bat](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.7/install-windows.bat), quit Obsidian, and double-click it (if Windows SmartScreen appears, choose **More info → Run anyway**).
-- **macOS**: download [jxg-installer-macos-3.0.7.zip](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.7/jxg-installer-macos-3.0.7.zip), unzip it, and double-click `install-macos.command` (right-click → Open if macOS warns about the developer).
+- **Windows**: download [install-windows.bat](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.8/install-windows.bat), quit Obsidian, and double-click it (if Windows SmartScreen appears, choose **More info → Run anyway**).
+- **macOS**: download [jxg-installer-macos-3.0.8.zip](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.8/jxg-installer-macos-3.0.8.zip), unzip it, and double-click `install-macos.command` (right-click → Open if macOS warns about the developer).
 
 Start Obsidian afterwards; if the plugin is not enabled yet, go to **Settings → Community plugins**, turn off Restricted mode, and enable **JXG Image Manager**.
 
@@ -79,7 +79,7 @@ Start Obsidian afterwards; if the plugin is not enabled yet, go to **Settings �
 
 ### Manual installation
 
-1. Download the package from the [CNB mirror](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.7/jxg-image-manager-3.0.7.zip) or the individual files from the [3.0.7 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.7).
+1. Download the package from the [CNB mirror](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.8/jxg-image-manager-3.0.8.zip) or the individual files from the [3.0.8 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.8).
 2. Copy the `jxg-image-manager` folder into `<Vault>/.obsidian/plugins/`.
 3. Reload Obsidian and enable **JXG Image Manager** in **Settings → Community plugins**.
 
@@ -165,7 +165,7 @@ A `.bak` backup is written before each JSON update.
 
 ## Version & Changelog
 
-Release: **3.0.7** (Git Tag `3.0.7`).  
+Release: **3.0.8** (Git Tag `3.0.8`).  
 See [CHANGELOG.md](CHANGELOG.md) for full details.
 
 ## Development

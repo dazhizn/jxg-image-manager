@@ -14,6 +14,7 @@ export interface ViewHost {
 	deleteImageAndMetadata(category: ImageCategory, path: string): Promise<void>;
 	insertImageLink(path: string): Promise<void>;
 	createCategory(): Promise<void>;
+	syncVaultCategories(): Promise<void>;
 	openSettings(): void;
 }
 
@@ -303,7 +304,7 @@ export class JxgImageView extends ItemView {
 
 		const batchControls = contentEl.createDiv({ cls: 'jxg-image-batch-controls' });
 		batchControls.createEl('button', { text: '刷新' }).onclick = () => {
-			void this.render();
+			void this.host.syncVaultCategories().then(() => this.render());
 		};
 		batchControls.createEl('button', { text: '新建分类' }).onclick = () => {
 			void this.host.createCategory().then(() => {

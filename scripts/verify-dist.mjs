@@ -200,8 +200,11 @@ const scanFiles = [readme, readmeZh, read('CHANGELOG.md'), read('NOTICE.md'), re
 for (const file of readdirSync(resolve(root, 'src'))) {
 	if (file.endsWith('.ts')) scanFiles.push(read(`src/${file}`))
 }
+// 旧版数据文件名（image_ + metadata + .json）仅保留用于自动迁移兼容（见 src/db.ts），不算残留命名。
+const legacyCompatName = 'image_' + 'metadata.json'
+const stripLegacyCompat = (text, term) => term === 'image_' + 'metadata' ? text.split(legacyCompatName).join('') : text
 for (const term of legacyIdPatterns) {
-	if (scanFiles.some((text) => text.includes(term)) || decodedBundle.includes(term)) fail(`仍存在旧命名：${term}`)
+	if (scanFiles.some((text) => stripLegacyCompat(text, term).includes(term)) || stripLegacyCompat(decodedBundle, term).includes(term)) fail(`仍存在旧命名：${term}`)
 	else ok(`无旧命名残留：${term}`)
 }
 

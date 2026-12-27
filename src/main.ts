@@ -1,5 +1,6 @@
 import { Editor, EditorChange, EditorPosition, MarkdownFileInfo, MarkdownView, Menu, Notice, Plugin, TAbstractFile, TFile, TFolder } from 'obsidian';
 import { applyJxgRibbonIcon, registerJxgIcon, JXG_RIBBON_TITLE } from './brand';
+import { discoverLibraryCategories, isLibraryCategoryFolder } from './category-sync';
 import { registerCommands } from './commands';
 import { ClassificationDB } from './db';
 import { ImageFileManager } from './file-manager';
@@ -8,7 +9,7 @@ import { DEFAULT_IMAGE_INSERT_OPTIONS, ImageInsertOptions, buildImageStyles, bui
 import { BatchIndexModal, CategoryEditModal, CategorySuggestModal, ImageInsertModal, MetadataModal, confirmAction } from './modals';
 import { DEFAULT_CATEGORY, DEFAULT_SETTINGS, JxgImageSettingTab, metadataPathForCategory, normalizeSettings } from './settings';
 import { DEFAULT_CATEGORY_NAME, ImageCategory, JxgImageSettings, MetadataEntry, MetadataFormResult, VIEW_TYPE_JXG_IMAGE } from './types';
-import { basename, categoryForPath, ensureFolder, findEntryByPath, isImagePath, normalizeVaultPath, pathInFolder } from './utils';
+import { basename, categoryForPath, ensureFolder, findEntryByPath, isImagePath, normalizeVaultPath, pathInFolder, stripTrailingSlash } from './utils';
 import { JxgImageView } from './view';
 
 function escapeRegExp(value: string): string {
@@ -77,6 +78,7 @@ export default class JxgImagePlugin extends Plugin {
 		this.app.workspace.onLayoutReady(() => {
 			this.vaultScanFinished = true;
 			this.captureActiveEditorContext();
+			void this.syncVaultCategories();
 		});
 	}
 
@@ -463,15 +465,61 @@ export default class JxgImagePlugin extends Plugin {
 		return true;
 	}
 
+	private categorySync: Promise<void> | null = null;
+
+	/**
+	 * 让分类设置与图片库 _images 下的实际文件夹保持一致：
+	 * 扫描到未登记的文件夹时自动新增分类，并把旧版 image_metadata.json 迁移到 jxg_image.json。
+	 * 启动、新建/重命名文件夹、点击视图刷新时都会调用。
+	 */
+	async syncVaultCategories(): Promise<void> {
+		if (this.categorySync) {
+			await this.categorySync;
+			return;
+		}
+		const task = (async () => {
+			const discovered = await discoverLibraryCategories(this.app.vault, this.settings.categories);
+			if (discovered.length === 0) {
+				return;
+			}
+			const currentFolders = new Set(this.settings.categories.map((category) => stripTrailingSlash(normalizeVaultPath(category.folderPath)).toLowerCase()));
+			const currentNames = new Set(this.settings.categories.map((category) => category.name));
+			const added: ImageCategory[] = [];
+			for (const category of discovered) {
+				const key = stripTrailingSlash(normalizeVaultPath(category.folderPath)).toLowerCase();
+				if (currentFolders.has(key) || currentNames.has(category.name)) {
+					continue;
+				}
+				await this.db.migrateFromLegacy(category);
+				currentFolders.add(key);
+				currentNames.add(category.name);
+				added.push(category);
+			}
+			if (added.length === 0) {
+				return;
+			}
+			this.settings.categories = [...this.settings.categories, ...added];
+			await this.saveSettings();
+			new Notice(`已自动同步分类文件夹：${added.map((category) => category.name).join('、')}`);
+		})();
+		this.categorySync = task;
+		try {
+			await task;
+		} finally {
+			this.categorySync = null;
+		}
+	}
+
 	async addCategory(category: ImageCategory): Promise<void> {
 		const normalized = {
 			...category,
 			folderPath: normalizeVaultPath(category.folderPath),
 			metadataPath: normalizeVaultPath(category.metadataPath),
 		};
-		await ensureFolder(this.app.vault, normalized.folderPath);
+		// 先登记分类再建文件夹，避免新建文件夹事件早于登记而重复创建分类。
 		this.settings.categories.push(normalized);
 		await this.saveSettings();
+		await ensureFolder(this.app.vault, normalized.folderPath);
 	}
 
 	async createCategory(): Promise<void> {
@@ -922,12 +970,22 @@ export default class JxgImagePlugin extends Plugin {
 			if (!this.vaultScanFinished) {
 				return;
 			}
+			if (file instanceof TFolder) {
+				if (isLibraryCategoryFolder(file.path)) {
+					void this.syncVaultCategories();
+				}
+				return;
+			}
 			if (file instanceof TFile && isImagePath(file.path, this.settings.imageExtensions) && !this.movingPaths.has(file.path)) {
 				void this.processImage(file, false, this.shouldReplacePastedLink());
 			}
 		}));
 
 		this.registerEvent(this.app.vault.on('rename', (file, oldPath) => {
+			if (file instanceof TFolder) {
+				void this.handleFolderRename(file.path, oldPath);
+				return;
+			}
 			if (file instanceof TFile && isImagePath(file.path, this.settings.imageExtensions)) {
 				void this.handleRename(file, oldPath);
 			}
@@ -1103,6 +1161,81 @@ export default class JxgImagePlugin extends Plugin {
 			await this.updateDatabaseIndex();
 			await this.refreshViews();
 		}
+	}
+
+	/** 左侧文件列表重命名或移动文件夹时，同步分类的文件夹、元数据路径与名称，并修正元数据键前缀。 */
+	private async handleFolderRename(newPath: string, oldPath: string): Promise<void> {
+		const oldNormalized = stripTrailingSlash(normalizeVaultPath(oldPath));
+		const newNormalized = stripTrailingSlash(normalizeVaultPath(newPath));
+		if (!oldNormalized || !newNormalized || oldNormalized === newNormalized) {
+			return;
+		}
+		const affectedIndexes: number[] = [];
+		this.settings.categories.forEach((category, index) => {
+			const folder = stripTrailingSlash(normalizeVaultPath(category.folderPath));
+			if (folder === oldNormalized || folder.startsWith(`${oldNormalized}/`)) {
+				affectedIndexes.push(index);
+			}
+		});
+		if (affectedIndexes.length === 0) {
+			// 其他位置的文件夹被移动到图片库根目录下：按新文件夹补登记分类。
+			if (isLibraryCategoryFolder(newNormalized)) {
+				await this.syncVaultCategories();
+			}
+			return;
+		}
+		const oldBase = basename(oldNormalized);
+		const newBase = basename(newNormalized);
+		const oldPrefix = `${oldNormalized.toLowerCase()}/`;
+		const updated = this.settings.categories.map((category) => ({ ...category }));
+		for (const index of affectedIndexes) {
+			const category = updated[index];
+			if (!category) {
+				continue;
+			}
+			const folder = stripTrailingSlash(normalizeVaultPath(category.folderPath));
+			const suffix = folder.slice(oldNormalized.length);
+			const nextFolder = normalizeVaultPath(`${newNormalized}${suffix}`);
+			const metadataPath = normalizeVaultPath(category.metadataPath);
+			const nextMetadataPath = metadataPath.toLowerCase().startsWith(oldPrefix)
+				? normalizeVaultPath(`${nextFolder}${metadataPath.slice(oldNormalized.length)}`)
+				: metadataPath;
+			const nameConflict = updated.some((item, itemIndex) => itemIndex !== index && item.name === newBase);
+			const nextName = !category.isDefault && category.name === oldBase && oldBase !== newBase && !nameConflict
+				? newBase
+				: category.name;
+			updated[index] = { ...category, name: nextName, folderPath: nextFolder, metadataPath: nextMetadataPath };
+		}
+		// 文件夹整体重命名时元数据文件随目录移动；若 Obsidian 未逐个派发内部图片的 rename 事件，
+		// 直接按旧路径前缀修正元数据键，避免记录仍指向旧路径。
+		for (const index of affectedIndexes) {
+			const before = this.settings.categories[index];
+			const after = updated[index];
+			if (!before || !after) {
+				continue;
+			}
+			const store = await this.db.load(after);
+			if (Object.keys(store).length === 0) {
+				continue;
+			}
+			const remapped: Record<string, MetadataEntry> = {};
+			let changed = false;
+			for (const [path, entry] of Object.entries(store)) {
+				const normalized = normalizeVaultPath(path);
+				if (normalized.toLowerCase().startsWith(oldPrefix)) {
+					remapped[`${newNormalized}${normalized.slice(oldNormalized.length)}`] = entry;
+					changed = true;
+				} else {
+					remapped[normalized] = entry;
+				}
+			}
+			if (changed) {
+				await this.db.save(after, remapped);
+			}
+		}
+		this.settings.categories = updated;
+		await this.saveSettings();
+		new Notice(`已同步分类文件夹：${oldNormalized} → ${newNormalized}`);
 	}
 
 	/** 左侧文件列表删除文件夹后，同步移除对应分类（含被删除父文件夹下的子分类）。 */

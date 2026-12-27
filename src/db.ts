@@ -1,35 +1,68 @@
 import { Notice, Vault } from 'obsidian';
 import { CategorizedEntry, DATABASE_INDEX_PATH, DatabaseIndexMetadata, ImageCategory, MetadataEntry, MetadataStore } from './types';
-import { ensureParentFolder, normalizeVaultPath } from './utils';
+import { dirname, ensureParentFolder, normalizeVaultPath } from './utils';
+
+const LEGACY_METADATA_FILE = 'image_metadata.json';
 
 export class ClassificationDB {
 	constructor(private readonly vault: Vault) {}
 
-	async load(category: ImageCategory): Promise<MetadataStore> {
-		const path = normalizeVaultPath(category.metadataPath);
-		if (!(await this.vault.adapter.exists(path))) {
-			return {};
+	private async readStore(path: string, notifyOnError: boolean): Promise<MetadataStore | null> {
+		const normalized = normalizeVaultPath(path);
+		if (!(await this.vault.adapter.exists(normalized))) {
+			return null;
 		}
-
 		try {
-			const raw = await this.vault.adapter.read(path);
+			const raw = await this.vault.adapter.read(normalized);
 			const parsed = JSON.parse(raw) as MetadataStore;
 			return parsed && typeof parsed === 'object' ? parsed : {};
 		} catch (error) {
 			console.error(error);
-			new Notice(`无法读取元数据文件：${path}`);
-			return {};
+			if (notifyOnError) {
+				new Notice(`无法读取元数据文件：${normalized}`);
+			}
+			return null;
 		}
 	}
 
-	async save(category: ImageCategory, store: MetadataStore): Promise<void> {
-		const path = normalizeVaultPath(category.metadataPath);
-		await ensureParentFolder(this.vault, path);
-		if (await this.vault.adapter.exists(path)) {
-			const raw = await this.vault.adapter.read(path);
-			await this.vault.adapter.write(`${path}.bak`, raw);
+	private async writeStore(path: string, store: MetadataStore): Promise<void> {
+		const normalized = normalizeVaultPath(path);
+		await ensureParentFolder(this.vault, normalized);
+		if (await this.vault.adapter.exists(normalized)) {
+			const raw = await this.vault.adapter.read(normalized);
+			await this.vault.adapter.write(`${normalized}.bak`, raw);
 		}
-		await this.vault.adapter.write(path, `${JSON.stringify(store, null, '\t')}\n`);
+		await this.vault.adapter.write(normalized, `${JSON.stringify(store, null, '\t')}\n`);
+	}
+
+	async load(category: ImageCategory): Promise<MetadataStore> {
+		return (await this.readStore(category.metadataPath, true)) ?? {};
+	}
+
+	async save(category: ImageCategory, store: MetadataStore): Promise<void> {
+		await this.writeStore(category.metadataPath, store);
+	}
+
+	/**
+	 * 旧版元数据文件为同目录下的 image_metadata.json；新版文件缺失或为空对象时，
+	 * 把旧数据复制到新路径（保留旧文件不改动）。仅在首次发现分类时调用。
+	 */
+	async migrateFromLegacy(category: ImageCategory): Promise<boolean> {
+		const path = normalizeVaultPath(category.metadataPath);
+		const current = await this.readStore(path, false);
+		if (current && Object.keys(current).length > 0) {
+			return false;
+		}
+		const legacyPath = normalizeVaultPath(`${dirname(path)}/${LEGACY_METADATA_FILE}`);
+		if (legacyPath === path) {
+			return false;
+		}
+		const legacy = await this.readStore(legacyPath, false);
+		if (!legacy || Object.keys(legacy).length === 0) {
+			return false;
+		}
+		await this.writeStore(path, legacy);
+		return true;
 	}
 
 	async get(category: ImageCategory, path: string): Promise<MetadataEntry | null> {

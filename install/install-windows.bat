@@ -16,13 +16,13 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
 
-$Version    = '3.0.7'
+$Version    = '3.0.8'
 $PluginId   = 'jxg-image-manager'
 $PluginName = 'JXG Image Manager'
 $BaseUrl    = "https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/$Version"
 $Files = @(
-    @{ Name = 'manifest.json'; SHA256 = 'ede5fbb93936fe43b00438c2ca3bd88d0650de903dabdf9e0f3c63fa79094a48' },
-    @{ Name = 'main.js';       SHA256 = '62527e560b248e6c08877390248333658558f072dfa84c04f6460e9bec883d58' },
+    @{ Name = 'manifest.json'; SHA256 = 'e00af192d2e0c753309d730d8e8eebf3905363669da492ea48a61ab2ef90ed22' },
+    @{ Name = 'main.js';       SHA256 = '80fe346a9e668e0be11f6f503671c9bc57697d21a8ad28143b733040608ec9d0' },
     @{ Name = 'styles.css';    SHA256 = '8456d06e68a2dbc8446af72445d16e7d9326dab6890d53891bfa41d82aa45116' }
 )
 $NonInteractive = [bool]$env:JXG_NONINTERACTIVE
