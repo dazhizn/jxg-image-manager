@@ -18,7 +18,8 @@ JXG Image 管理
 品牌：JXG · 觉醒谷  
 
 正式版本：**3.0.6** · Git Tag：`3.0.6`  
-仓库：https://github.com/dazhizn/jxg-image-manager
+仓库：https://github.com/dazhizn/jxg-image-manager  
+CNB 镜像：https://cnb.cool/dazhizn.ocg/jxg-image-manager
 
 ## 目录
 
@@ -63,10 +64,25 @@ JXG Image 管理
 
 ## 安装
 
-### 手动安装
+### 方式一：社区市场（需能访问 GitHub）
 
-1. 从 [3.0.6 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.6) 下载 `main.js`、`manifest.json`、`styles.css`。
-2. 复制到 `<Vault>/.obsidian/plugins/jxg-image-manager/`。
+在 Obsidian 中打开「设置 → 第三方插件 → 浏览」，搜索 **JXG Image Manager** 并安装。
+
+### 方式二：一键安装器（无代理 / 国内网络推荐）
+
+无需访问 GitHub。安装器从 CNB 镜像下载并校验文件，自动定位 Vault、安装并启用插件：
+
+- **Windows**：下载 [install-windows.bat](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.6/install-windows.bat)，退出 Obsidian 后双击运行（如出现「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」）。
+- **macOS**：下载 [jxg-installer-macos-3.0.6.zip](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.6/jxg-installer-macos-3.0.6.zip)，解压后双击 `install-macos.command`（如提示未验证，右键 → 打开）。
+
+运行后按提示操作。启动 Obsidian；若插件未自动启用，请到「设置 → 第三方插件」关闭受限模式并启用 **JXG Image Manager**。
+
+> 插件本体完全离线，安装后使用不需要代理。Obsidian 自带的社区市场安装与自动更新走 GitHub，无代理环境更新时重新运行新版安装器即可（保留插件设置）。安装器仅支持桌面端；iOS 请使用社区市场（需代理）。
+
+### 方式三：手动安装
+
+1. 从 [CNB 镜像安装包](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.6/jxg-image-manager-3.0.6.zip) 或 [3.0.6 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.6) 下载。
+2. 解压后把 `jxg-image-manager` 文件夹复制到 `<Vault>/.obsidian/plugins/`。
 3. 重启 Obsidian，在「设置 → 第三方插件」中启用 **JXG Image Manager**。
 
 插件 ID 为 `jxg-image-manager`。

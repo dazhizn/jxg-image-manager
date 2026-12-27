@@ -6,7 +6,7 @@
 
 <h1 align="center">JXG Image Manager</h1>
 
-<p align="center"><strong>JXG · 觉醒谷</strong> — organize images in Obsidian by category, keyword, and metadata, and add them to notes with custom HTML + CSS formatting.</p>
+<p align="center"><strong>JXG · Juexinggu</strong> — organize images in Obsidian by category, keyword, and metadata, and add them to notes with custom HTML + CSS formatting.</p>
 
 English · [Chinese (Simplified)](./README.zh-CN.md)
 
@@ -16,7 +16,8 @@ English · [Chinese (Simplified)](./README.zh-CN.md)
 Developer: JxgAI  
 
 Release: **3.0.6** · Git Tag: `3.0.6`  
-Repository: https://github.com/dazhizn/jxg-image-manager
+Repository: https://github.com/dazhizn/jxg-image-manager  
+CNB mirror: https://cnb.cool/dazhizn.ocg/jxg-image-manager
 
 ## Contents
 
@@ -61,8 +62,25 @@ Repository: https://github.com/dazhizn/jxg-image-manager
 
 ## Installation
 
-1. Download `main.js`, `manifest.json`, and `styles.css` from the [3.0.6 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.6).
-2. Copy them into `<Vault>/.obsidian/plugins/jxg-image-manager/`.
+### Community marketplace (GitHub reachable)
+
+Open **Settings → Community plugins → Browse**, search for **JXG Image Manager**, and install.
+
+### One-click installers (CNB mirror, no GitHub access required)
+
+The installers download and verify release assets from the CNB mirror, locate your vault automatically, and enable the plugin:
+
+- **Windows**: download [install-windows.bat](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.6/install-windows.bat), quit Obsidian, and double-click it (if Windows SmartScreen appears, choose **More info → Run anyway**).
+- **macOS**: download [jxg-installer-macos-3.0.6.zip](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.6/jxg-installer-macos-3.0.6.zip), unzip it, and double-click `install-macos.command` (right-click → Open if macOS warns about the developer).
+
+Start Obsidian afterwards; if the plugin is not enabled yet, go to **Settings → Community plugins**, turn off Restricted mode, and enable **JXG Image Manager**.
+
+> The plugin itself runs fully offline. Obsidian's built-in marketplace install and auto-update use GitHub; without GitHub access, re-run the installer for the new version to update (plugin settings are preserved). The installers are desktop-only; on iOS use the community marketplace (GitHub access required).
+
+### Manual installation
+
+1. Download the package from the [CNB mirror](https://cnb.cool/dazhizn.ocg/jxg-image-manager/-/releases/download/3.0.6/jxg-image-manager-3.0.6.zip) or the individual files from the [3.0.6 Release](https://github.com/dazhizn/jxg-image-manager/releases/tag/3.0.6).
+2. Copy the `jxg-image-manager` folder into `<Vault>/.obsidian/plugins/`.
 3. Reload Obsidian and enable **JXG Image Manager** in **Settings → Community plugins**.
 
 The plugin ID is `jxg-image-manager`.
